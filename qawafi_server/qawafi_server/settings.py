@@ -10,6 +10,7 @@ For the full list of settings and their values, see
 https://docs.djangoproject.com/en/3.2/ref/settings/
 """
 
+import os
 from pathlib import Path
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
@@ -43,6 +44,8 @@ INSTALLED_APPS = [
     "django.contrib.sessions",
     "django.contrib.messages",
     "django.contrib.staticfiles",
+    "qawafi_api",
+    "qawafi_playground",
 ]
 
 MIDDLEWARE = [
@@ -155,8 +158,11 @@ if gpus:
 from .bait_analysis import BaitAnalysis
 import sys
 
-try:
-    BAITS_ANALYZER = BaitAnalysis()
-except Exception as e:
-    print(e)
-    sys.exit()
+if os.getenv("QAWAFI_SKIP_ANALYZER") in {"1", "true", "True"}:
+    BAITS_ANALYZER = None
+else:
+    try:
+        BAITS_ANALYZER = BaitAnalysis()
+    except Exception as e:
+        print(e)
+        sys.exit()

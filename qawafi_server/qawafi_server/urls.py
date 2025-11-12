@@ -16,7 +16,11 @@ Including another URLconf
 from django.contrib import admin
 from django.urls import include, path
 
+from qawafi_playground.views import PlaygroundView
+
 urlpatterns = [
     path("admin/", admin.site.urls),
     path("api/", include("qawafi_api.urls")),
+    path("playground/", include("qawafi_playground.urls")),
+    path("", PlaygroundView.as_view(), name="playground"),
 ]

@@ -1,4 +1,5 @@
 import glob
+import os
 
 from .utils import (
     BOHOUR_NAMES,
@@ -53,7 +54,8 @@ class BaitAnalysis:
             self.BOHOUR_TAFEELAT[
                 bahr_class.__name__.lower()
             ] = bahr.get_all_shatr_combinations(as_str_list=True)
-        self.use_cbhg = use_cbhg
+        env_flag = os.getenv("QAWAFI_USE_CBHGS", "1") not in {"0", "false", "False"}
+        self.use_cbhg = use_cbhg and env_flag
         if self.use_cbhg:
             print("load diacritization model ... ")
             try:

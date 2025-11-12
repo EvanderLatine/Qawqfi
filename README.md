@@ -21,6 +21,10 @@
 
 We use deep learning for meter classification, theme and era classification. For closest bait we used our pretrained embeddings to find the closest bait using cosine similarity.
 
+### Contributing
+
+New contributors should start with `AGENTS.md`, which summarizes project layout, coding standards, and required commands for `qawafi_server`. Follow those guidelines before opening pull requests or running training notebooks detailed below.
+
 ### Datasets
 
 #### ashaar
